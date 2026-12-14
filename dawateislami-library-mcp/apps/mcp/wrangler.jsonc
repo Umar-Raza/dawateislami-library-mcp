@@ -1,0 +1,40 @@
+/**
+ * Dawateislami Library MCP server.
+ * Configuration reference: https://developers.cloudflare.com/workers/wrangler/configuration/
+ * Operations: ../../docs/OPERATIONS.md
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dawateislami-library-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // The URL MCP clients connect to. In production set it to the deployed URL,
+    // e.g. https://dawateislami-library-mcp.<subdomain>.workers.dev/mcp — tokens are bound to it.
+    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    // Public website (apps/web). "/" redirects here when set.
+    "WEBSITE_URL": "",
+    // Comma-separated Google emails for a closed beta. Empty = everyone may sign in.
+    "ALLOWED_EMAILS": "",
+    "RATE_LIMIT_PER_MINUTE": "20",
+    "RATE_LIMIT_PER_DAY": "300"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      // Create with: npx wrangler kv namespace create OAUTH_KV
+      "id": "<Add-KV-ID>"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "USAGE_COUNTER", "class_name": "UsageCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UsageCounter"] }],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  }
+}

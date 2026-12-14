@@ -1,0 +1,9 @@
+# Copy to .dev.vars for `npm run dev` (never commit .dev.vars).
+# Google Cloud Console -> APIs & Services -> Credentials -> OAuth client ID (Web application)
+# Authorized redirect URI for local dev: http://localhost:8788/callback
+GOOGLE_CLIENT_ID=<your google oauth client id>
+GOOGLE_CLIENT_SECRET=<your google oauth client secret>
+# Random 32-byte hex: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+COOKIE_ENCRYPTION_KEY=<random hex string>
+# Optional: only allow accounts of one Google Workspace domain
+# HOSTED_DOMAIN=example.com

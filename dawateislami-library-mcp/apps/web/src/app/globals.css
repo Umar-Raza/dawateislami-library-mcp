@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf7;
+  --foreground: #1c2321;
+  --surface: #ffffff;
+  --muted: #5b6662;
+  --border: #e3e0d8;
+  --code: #f1efe9;
+  --primary: #0d6b5c;
+  --primary-foreground: #ffffff;
+  --warning: #a35a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111614;
+    --foreground: #e8ece9;
+    --surface: #182019;
+    --muted: #a3ada8;
+    --border: #2a332f;
+    --code: #222b27;
+    --primary: #3fb59f;
+    --primary-foreground: #0b1512;
+    --warning: #f0a54a;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-code: var(--code);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-warning: var(--warning);
+  /* Latin first (Inter has no Arabic glyphs), Urdu falls back to Nastaliq. */
+  --font-sans: var(--font-inter), var(--font-nastaliq), system-ui, sans-serif;
+  --font-latin: var(--font-inter), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Nastaliq needs generous line height. */
+  line-height: 2.1;
+}
+
+a {
+  text-underline-offset: 0.35em;
+}

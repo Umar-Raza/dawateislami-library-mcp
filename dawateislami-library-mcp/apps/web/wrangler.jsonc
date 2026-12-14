@@ -1,0 +1,18 @@
+/**
+ * Dawateislami Library MCP — website (Next.js via OpenNext).
+ * Deploy: npm run deploy (see ../../docs/OPERATIONS.md)
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dawateislami-library-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

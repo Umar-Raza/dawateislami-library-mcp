@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# secrets
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env*.local
+
+# build / tool output
+.wrangler/
+.open-next/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+
+# misc
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,17 @@
+{
+	"name": "dawateislami-library-mcp",
+	"private": true,
+	"workspaces": [
+		"apps/*"
+	],
+	"scripts": {
+		"dev:mcp": "npm run dev -w apps/mcp",
+		"dev:web": "npm run dev -w apps/web",
+		"test": "npm test -w apps/mcp",
+		"type-check": "npm run type-check -w apps/mcp"
+	},
+	"allowScripts": {
+		"esbuild@0.28.2": true,
+		"workerd@1.20261207.1": true
+	}
+}
