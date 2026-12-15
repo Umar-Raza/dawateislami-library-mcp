@@ -1,29 +1,17 @@
 @import "tailwindcss";
 
+/* Colours and pill buttons follow whatsapp.com (DD-18). Light palette only. */
 :root {
-  --background: #fbfaf7;
-  --foreground: #1c2321;
+  color-scheme: light;
+  --background: #fcf5eb;
+  --foreground: #111b21;
   --surface: #ffffff;
-  --muted: #5b6662;
-  --border: #e3e0d8;
-  --code: #f1efe9;
-  --primary: #0d6b5c;
-  --primary-foreground: #ffffff;
-  --warning: #a35a00;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #111614;
-    --foreground: #e8ece9;
-    --surface: #182019;
-    --muted: #a3ada8;
-    --border: #2a332f;
-    --code: #222b27;
-    --primary: #3fb59f;
-    --primary-foreground: #0b1512;
-    --warning: #f0a54a;
-  }
+  --muted: #54605f;
+  --border: #e6dccb;
+  --code: #f3e9da;
+  --primary: #25d366;
+  --mint: #d9fdd3;
+  --warning: #8a4b00;
 }
 
 @theme inline {
@@ -34,21 +22,63 @@
   --color-border: var(--border);
   --color-code: var(--code);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-mint: var(--mint);
   --color-warning: var(--warning);
-  /* Latin first (Inter has no Arabic glyphs), Urdu falls back to Nastaliq. */
-  --font-sans: var(--font-inter), var(--font-nastaliq), system-ui, sans-serif;
-  --font-latin: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  /* Nastaliq needs generous line height. */
-  line-height: 2.1;
+  line-height: 1.65;
 }
 
-a {
-  text-underline-offset: 0.35em;
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--foreground);
+    border-radius: 999px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--primary);
+  }
+  .btn-primary:hover {
+    background: var(--foreground);
+    color: var(--primary);
+  }
+  .btn-outline {
+    background: var(--surface);
+  }
+  .btn-outline:hover {
+    background: var(--foreground);
+    color: var(--surface);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
 }

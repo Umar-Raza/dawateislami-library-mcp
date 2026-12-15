@@ -1,16 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import Link from "next/link";
-import { Inter, Noto_Nastaliq_Urdu } from "next/font/google";
-import { Container } from "@/components/ui";
-import { nav, site } from "@/lib/site";
+import { SiteNav } from "@/components/site-nav";
+import { Container, ExternalLink } from "@/components/ui";
+import { site } from "@/lib/site";
 import "./globals.css";
-
-const nastaliq = Noto_Nastaliq_Urdu({
-  variable: "--font-nastaliq",
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  display: "swap",
-});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -20,63 +14,47 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.nameUr} — غیر سرکاری`,
-    template: `%s | ${site.nameUr}`,
+    default: `${site.name} (unofficial)`,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "دعوتِ اسلامی کی آن لائن لائبریری کی کتب کو Claude، ChatGPT اور دوسرے AI اسسٹنٹس سے جوڑنے والا غیر سرکاری MCP سرور۔ ہر جواب کتاب، صفحہ اور لنک کے حوالے کے ساتھ۔",
+  description: "Search and read Dawateislami's online books from Claude or ChatGPT, with page references. Unofficial.",
 };
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ur" dir="rtl" className={`${nastaliq.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="border-b border-border bg-surface/80 backdrop-blur">
-          <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-            <Link href="/" className="text-lg font-bold no-underline">
-              {site.nameUr}
-              <span className="ms-2 rounded bg-warning/15 px-2 text-xs font-normal text-warning">غیر سرکاری</span>
+        <header className="border-b border-border bg-surface">
+          <Container className="flex flex-wrap items-center justify-between gap-x-6 py-2">
+            <Link href="/" className="flex items-center gap-2.5 py-2 text-lg font-bold">
+              {site.name}
+              <span className="rounded-full border border-warning/40 px-2 py-0.5 text-xs font-normal text-warning">
+                Unofficial
+              </span>
             </Link>
-            <nav aria-label="مرکزی مینو">
-              <ul className="flex flex-wrap gap-x-5 text-sm">
-                {nav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="text-muted hover:text-foreground">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <SiteNav />
           </Container>
         </header>
 
         <main className="flex-1">{children}</main>
 
         <footer className="mt-12 border-t border-border bg-surface py-8 text-sm text-muted">
-          <Container className="space-y-3">
-            <p>
-              یہ ایک <strong>غیر سرکاری</strong> سروس ہے، دعوتِ اسلامی سے اس کا کوئی تعلق نہیں۔ تمام کتب اور ان کا مواد
-              ان کے مصنفین اور ناشرین کی ملکیت ہے اور{" "}
-              <a href={site.libraryUrl} className="underline" target="_blank" rel="noopener noreferrer">
-                دعوتِ اسلامی کی آن لائن لائبریری
-              </a>{" "}
-              سے براہِ راست لیا جاتا ہے۔
+          <Container className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-10">
+            <p className="max-w-xl">
+              Not affiliated with Dawateislami. Books belong to their authors and publishers and come from the{" "}
+              <ExternalLink href={site.libraryUrl}>Dawateislami library</ExternalLink>.
             </p>
-            <ul className="flex flex-wrap gap-x-5">
+            <ul className="flex shrink-0 gap-x-5">
               <li>
-                <Link href="/privacy" className="hover:text-foreground">
-                  پرائیویسی
+                <Link href="/privacy" className="inline-block py-1 hover:text-foreground sm:py-0">
+                  Privacy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-foreground">
-                  شرائط
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools" className="hover:text-foreground">
-                  ٹولز
+                <Link href="/terms" className="inline-block py-1 hover:text-foreground sm:py-0">
+                  Terms
                 </Link>
               </li>
             </ul>

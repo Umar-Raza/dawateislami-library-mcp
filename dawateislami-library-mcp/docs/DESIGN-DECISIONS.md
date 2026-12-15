@@ -265,3 +265,11 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 | "مفتی" | 62 |
 
 **Natija / qeemat:** agar kabhi koi aerab wala lafz zaroori ho to woh hamesha hat jayega. Yeh qabil-e-qubool hai, kyunke log aam taur par aerab ke baghair hi likhte hain.
+
+## DD-18: Website ka visual design (2026-12-15)
+
+- **Faisla:** layout Phase 4 wala sada layout hi hai. whatsapp.com se sirf do cheezein li hain: rang (cream `#fcf5eb`, ink `#111b21`, green `#25d366`, mint `#d9fdd3`) aur pill buttons ink outline ke saath. Sirf light palette.
+- **Hadd:** WhatsApp ka logo, naam, tasveerein ya icons istemal nahi hote. Is ka layout bhi copy nahi karna.
+- **Zuban:** website English mein hai (user ka faisla). Kitabein aur sawalat Urdu aur English dono mein chalte hain.
+- **Content:** kam se kam aur sada jumle. Marketing jumle aur features ki grid nahi.
+- **Font:** Inter. Agar kabhi website par Urdu wapas aaye to Nastaliq font ke saath next/font mein `adjustFontFallback: false` lagana hoga, warna Arial ke Arabic glyphs lag jate hain.

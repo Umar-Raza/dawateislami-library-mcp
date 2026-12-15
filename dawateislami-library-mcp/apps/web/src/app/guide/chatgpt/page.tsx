@@ -1,88 +1,68 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Code, Container, Ltr, McpUrlBox, Note, PageHeader, Section, Steps } from "@/components/ui";
+import { Code, Container, McpUrlBox, Note, PageHeader, Section, Steps } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "ChatGPT میں جوڑیں",
-  description: "دعوتِ اسلامی لائبریری MCP سرور کو ChatGPT میں کسٹم ایپ (کنیکٹر) کے طور پر شامل کرنے کا طریقہ۔",
+  title: "Add to ChatGPT",
+  description: "How to add the Dawateislami Library app to ChatGPT.",
 };
 
 export default function ChatGptGuide() {
   return (
     <>
       <PageHeader
-        title="ChatGPT میں جوڑیں"
+        title="Add to ChatGPT"
         intro={
           <>
-            <Ltr>ChatGPT</Ltr> میں کسٹم <Ltr>MCP</Ltr> سرور «ڈیولپر موڈ» کے ذریعے شامل ہوتا ہے۔ یہ سہولت ہر پلان پر نہیں،
-            اس لیے پہلے نیچے دی گئی شرائط دیکھ لیں۔
+            You need Developer mode, which usually comes with paid plans. On a free account, use{" "}
+            <Link href="/guide/claude" className="link">
+              Claude
+            </Link>{" "}
+            instead.
           </>
         }
       />
-      <Container>
-        <Section title="پہلے یہ پتا کاپی کریں">
+      <Container className="pt-3">
+        <Section>
           <McpUrlBox />
         </Section>
 
-        <Section title="مرحلہ وار طریقہ">
+        <Section title="Steps">
           <Steps
             items={[
               <>
-                <Ltr>chatgpt.com</Ltr> کھولیں، <strong>Settings → Apps</strong> (یا <strong>Apps &amp; Connectors</strong>)
-                میں جائیں، پھر <strong>Advanced settings</strong> میں <strong>Developer mode</strong> آن کریں۔
+                In ChatGPT, open <strong>Settings</strong>, then <strong>Apps</strong> (or{" "}
+                <strong>Apps &amp; Connectors</strong>).
               </>,
               <>
-                واپس <strong>Apps</strong> میں <strong>Create</strong> (یا <strong>Add → Create MCP app</strong>) پر کلک
-                کریں۔
+                Under <strong>Advanced settings</strong>, turn on <strong>Developer mode</strong>.
               </>,
               <>
-                نام: <Code>Dawateislami Library</Code>۔ <strong>MCP Server URL</strong> میں اوپر والا پتا ڈالیں۔{" "}
-                <strong>Authentication</strong> میں <strong>OAuth</strong> چنیں۔ <Ltr>Client ID</Ltr> اور{" "}
-                <Ltr>Secret</Ltr> خالی چھوڑ دیں، سرور خود رجسٹریشن کرتا ہے۔
+                Go back to <strong>Apps</strong> and click <strong>Create</strong> (or <strong>Add</strong>, then{" "}
+                <strong>Create MCP app</strong>).
               </>,
               <>
-                «<Ltr>I trust this application</Ltr>» والا خانہ چیک کریں اور <strong>Create</strong> دبائیں۔
+                Name it <Code>Dawateislami Library</Code>, paste the server URL and choose <strong>OAuth</strong>. Leave
+                the client ID and secret empty.
               </>,
               <>
-                اجازت والے صفحے پر <strong>Approve</strong> کریں اور اپنے <Ltr>Google</Ltr> اکاؤنٹ سے سائن ان کریں۔
+                Tick <strong>I trust this application</strong> and click <strong>Create</strong>.
               </>,
               <>
-                نئی چیٹ میں <strong>+</strong> بٹن سے (یا <strong>More</strong> کے اندر){" "}
-                <Ltr>Dawateislami Library</Ltr> چنیں اور سوال پوچھیں۔
+                Click <strong>Approve</strong> and sign in with Google.
+              </>,
+              <>
+                In a new chat, pick the app from the <strong>+</strong> menu.
               </>,
             ]}
           />
         </Section>
 
-        <Section title="ضروری باتیں">
-          <Note tone="warning">
-            <ul className="list-disc space-y-1 ps-5">
-              <li>
-                ڈیولپر موڈ عموماً ادائیگی والے پلانز (<Ltr>Plus</Ltr>، <Ltr>Pro</Ltr>، <Ltr>Business</Ltr>،{" "}
-                <Ltr>Enterprise</Ltr>، <Ltr>Edu</Ltr>) پر ملتا ہے۔ مفت اکاؤنٹ میں یہ آپشن نظر نہ آئے تو{" "}
-                <Link href="/guide/claude" className="underline">
-                  Claude
-                </Link>{" "}
-                استعمال کریں۔
-              </li>
-              <li>
-                <Ltr>Business</Ltr> یا <Ltr>Enterprise</Ltr> ورک اسپیس میں پہلے ایڈمن کو ڈیولپر موڈ کی اجازت دینی ہوتی
-                ہے۔
-              </li>
-              <li>
-                <Ltr>OpenAI</Ltr> یہ مینو اکثر بدلتا ہے۔ اوپر کے نام نہ ملیں تو <Ltr>Settings</Ltr> میں{" "}
-                <Ltr>Developer mode</Ltr> یا <Ltr>Apps</Ltr> تلاش کریں۔
-              </li>
-              <li>یہ سرور صرف پڑھتا ہے، کچھ لکھتا یا بدلتا نہیں، اس لیے ہر ٹول «read-only» کے طور پر دکھایا جاتا ہے۔</li>
-            </ul>
+        <Section title="Good to know">
+          <Note>
+            On Business and Enterprise, an admin has to allow Developer mode first.
           </Note>
         </Section>
-
-        <p className="pb-4">
-          <Link href="/tools" className="underline">
-            سرور کے ٹولز کی تفصیل دیکھیں ←
-          </Link>
-        </p>
       </Container>
     </>
   );

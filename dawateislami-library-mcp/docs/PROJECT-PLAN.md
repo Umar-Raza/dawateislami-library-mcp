@@ -99,6 +99,7 @@
 - ✅ `npm run build`, lint, type-check (`next typegen && tsc`) pass
 - ✅ `npm run preview` (Workers runtime): saare pages 200, ghalat URL par 404
 - ✅ Worker size: 4583 KiB, gzip 958 KiB (free plan ki hadd 3 MiB)
+- ✅ UI update (2026-12-15): website English mein, content kam, whatsapp.com wale rang aur buttons, mobile fixes (DD-18). Upar likha Urdu RTL layout, Nastaliq aur dark theme ab nahi hain
 - ℹ️ Site ka default MCP URL `apps/web/src/lib/site.ts` mein hai. Optional: build ke waqt `NEXT_PUBLIC_MCP_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`
 - ℹ️ Rate limit ke numbers `apps/web/src/lib/site.ts` (`limits`) mein bhi likhe hain: `apps/mcp/wrangler.jsonc` badlein to yahan bhi badlein
 - ℹ️ `npm audit`: `terser` (moderate) `@opennextjs/cloudflare` → `@opennextjs/aws` ke zariye, sirf build tooling. "Fix" OpenNext ko 0.2.1 par le jata hai, is liye nahi kiya.

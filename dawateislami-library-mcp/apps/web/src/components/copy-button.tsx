@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function CopyButton({ text, label = "کاپی کریں" }: { text: string; label?: string }) {
+export function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -16,13 +16,9 @@ export function CopyButton({ text, label = "کاپی کریں" }: { text: string
   }
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      aria-live="polite"
-    >
-      {copied ? "کاپی ہو گیا ✓" : label}
+    // Fixed width so the box does not shift when the label changes.
+    <button type="button" onClick={copy} className="btn btn-primary w-28 shrink-0" aria-live="polite">
+      {copied ? "Copied" : "Copy"}
     </button>
   );
 }
