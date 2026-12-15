@@ -40,36 +40,79 @@ body {
 }
 
 @layer components {
+  /*
+   * Hover copies whatsapp.com: an ink circle waits below the button and rises to fill
+   * it (1s); the text turns white half-way through, and back again on the way out.
+   */
   .btn {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    min-height: 48px;
-    padding: 0.5rem 1.5rem;
+    gap: 13px;
+    overflow: hidden;
+    min-height: 50px;
+    padding: 16px 28px;
     border: 1px solid var(--foreground);
-    border-radius: 999px;
+    border-radius: 50px;
     font-weight: 500;
-    line-height: 1.25;
+    line-height: 16px;
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+      color 0.33s linear 0.5s,
+      border-color 0.5s ease-out 0.5s,
+      background-color 0.33s linear;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    width: 100%;
+    min-width: 167px;
+    height: 167px;
+    border-radius: 50%;
+    background: var(--foreground);
+    transform: scale(1) translateY(67px);
+    transition: transform 1s cubic-bezier(0.66, 0, 0.34, 1);
   }
   .btn-primary {
-    background: var(--primary);
-  }
-  .btn-primary:hover {
-    background: var(--foreground);
-    color: var(--primary);
+    background-color: var(--primary);
   }
   .btn-outline {
-    background: var(--surface);
+    background-color: var(--surface);
   }
-  .btn-outline:hover {
-    background: var(--foreground);
-    color: var(--surface);
+  /* Only with a real pointer: on touch screens the hover state would stick after a tap. */
+  @media (hover: hover) {
+    .btn:hover {
+      background-color: var(--foreground);
+      color: #fff;
+      transition-delay: 0.5s;
+    }
+    .btn:hover::after {
+      transform: scale(1.47) translateY(0);
+    }
+  }
+
+  /* Menu link: the green line grows from the left. */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::before {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease-out;
+  }
+  a:hover > .nav-link::before,
+  a[aria-current="page"] > .nav-link::before {
+    width: 100%;
   }
 
   .link {
@@ -79,6 +122,14 @@ body {
     text-underline-offset: 0.25em;
   }
   .link:hover {
-    text-decoration-color: currentColor;
+    color: #00803e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::after,
+  .nav-link::before {
+    transition: none !important;
   }
 }

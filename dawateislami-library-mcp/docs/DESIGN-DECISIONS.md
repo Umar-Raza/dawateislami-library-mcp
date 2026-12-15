@@ -269,6 +269,7 @@ Naya faisla neeche aakhri number ke baad jor dein. Purana faisla badle to us ka 
 ## DD-18: Website ka visual design (2026-12-15)
 
 - **Faisla:** layout Phase 4 wala sada layout hi hai. whatsapp.com se sirf do cheezein li hain: rang (cream `#fcf5eb`, ink `#111b21`, green `#25d366`, mint `#d9fdd3`) aur pill buttons ink outline ke saath. Sirf light palette.
+- **Hover:** button, menu link aur text link ka hover bhi whatsapp.com wala hai (`globals.css`: `.btn::after`, `.nav-link`, `.link`). Timing un ki CSS se li hai. Touch screen aur reduced-motion par button animation nahi chalti.
 - **Hadd:** WhatsApp ka logo, naam, tasveerein ya icons istemal nahi hote. Is ka layout bhi copy nahi karna.
 - **Zuban:** website English mein hai (user ka faisla). Kitabein aur sawalat Urdu aur English dono mein chalte hain.
 - **Content:** kam se kam aur sada jumle. Marketing jumle aur features ki grid nahi.

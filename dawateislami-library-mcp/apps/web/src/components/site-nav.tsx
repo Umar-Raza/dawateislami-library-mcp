@@ -17,9 +17,9 @@ export function SiteNav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-block px-2 py-2 sm:px-3 ${active ? "link" : "text-muted hover:text-foreground"}`}
+                className={`inline-block px-2 py-2 sm:px-3 ${active ? "" : "text-muted hover:text-foreground"}`}
               >
-                {item.label}
+                <span className="nav-link">{item.label}</span>
               </Link>
             </li>
           );

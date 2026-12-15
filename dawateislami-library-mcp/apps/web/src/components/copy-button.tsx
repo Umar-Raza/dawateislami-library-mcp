@@ -17,7 +17,7 @@ export function CopyButton({ text }: { text: string }) {
 
   return (
     // Fixed width so the box does not shift when the label changes.
-    <button type="button" onClick={copy} className="btn btn-primary w-28 shrink-0" aria-live="polite">
+    <button type="button" onClick={copy} className="btn btn-primary w-32 shrink-0" aria-live="polite">
       {copied ? "Copied" : "Copy"}
     </button>
   );
