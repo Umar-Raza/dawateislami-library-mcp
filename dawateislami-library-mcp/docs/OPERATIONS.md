@@ -8,7 +8,7 @@ Design ki wajahat ke liye [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) dekhein.
 | Mahol | MCP URL | Website | Google redirect URI |
 |---|---|---|---|
 | Local | `http://localhost:8788/mcp` | `http://localhost:3000` | `http://localhost:8788/callback` |
-| Production | `https://dawateislami-library-mcp.<subdomain>.workers.dev/mcp` | `https://dawateislami-library-web.<subdomain>.workers.dev` | `https://dawateislami-library-mcp.<subdomain>.workers.dev/callback` |
+| Production | `https://dawateislami-library-mcp.umardev92.workers.dev/mcp` | `https://dawateislami-library-web.umardev92.workers.dev` | `https://dawateislami-library-mcp.umardev92.workers.dev/callback` |
 
 Baad mein custom domain lag sakta hai, misal `mcp.<domain>`. Domain badle to Google redirect URI aur `MCP_RESOURCE` dono badalne honge.
 
@@ -44,7 +44,7 @@ Baad mein custom domain lag sakta hai, misal `mcp.<domain>`. Domain badle to Goo
 
 | Naam | Kya hai |
 |---|---|
-| `MCP_RESOURCE` | Production mein deployed `/mcp` URL. **Ghalat ho to tokens kaam nahi karenge.** |
+| `MCP_RESOURCE` | Production mein deployed `/mcp` URL (local ke liye `.dev.vars` mein localhost wala). **Ghalat ho to tokens kaam nahi karenge.** |
 | `ALLOWED_EMAILS` | Comma-separated emails. Khali ho to sab Google users login kar sakte hain. |
 | `RATE_LIMIT_PER_MINUTE` | Default 20 |
 | `RATE_LIMIT_PER_DAY` | Default 300 |
@@ -61,7 +61,7 @@ Baad mein custom domain lag sakta hai, misal `mcp.<domain>`. Domain badle to Goo
 1. `npm test` aur `npm run type-check` pass hon.
 2. `npm run smoke -w apps/mcp` asli upstream par pass ho.
 3. MCP server: `cd apps/mcp && npx wrangler deploy`
-4. Website: `cd apps/web`, phir `NEXT_PUBLIC_MCP_URL=https://<mcp-worker>/mcp npm run deploy` (PowerShell: `$env:NEXT_PUBLIC_MCP_URL="..."; npm run deploy`). Yeh URL build mein likha jata hai, is liye badalne par dobara deploy karna hoga.
+4. Website: `cd apps/web && npm run deploy`. MCP URL `src/lib/site.ts` mein hai (`NEXT_PUBLIC_MCP_URL` se badal sakta hai). Yeh build mein likha jata hai, is liye badalne par dobara deploy karna hoga.
 5. Deploy ke baad:
    - MCP Inspector se production URL par login karein aur `search_books("نماز")` chalayein.
    - Website khol kar dekhein.

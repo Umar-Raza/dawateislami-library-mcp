@@ -1,6 +1,6 @@
 # Project Plan: Dawateislami Library MCP
 
-> **Status:** 2026-12-14 · Phase 0 se 4 mukammal, agla Phase 5 (deploy)
+> **Status:** 2026-12-15 · Phase 0 se 4 mukammal, Phase 5 jaari: MCP server aur website live, connector test baaqi
 > **Related:** [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) · [OPERATIONS.md](OPERATIONS.md)
 
 ## 1. Maqsad
@@ -88,7 +88,7 @@
 - ✅ `search_content` mein bunyadi kitabein (`src/dawateislami/core-books.ts`, DD-15), aur ek page ke duplicate nateeje jor diye
 - ✅ Live smoke test (`npm run smoke -w apps/mcp`): 6/6 pass
 - ✅ Local end-to-end: `npm run dev:noauth -w apps/mcp` par paanchon tools MCP protocol ke zariye chalaye
-- ⬜ 👤 Asli Google login ke saath MCP Inspector test (Google OAuth client chahiye)
+- ✅ 👤 Asli Google login ke saath MCP Inspector test (2026-12-15, local)
 
 ### Phase 4: Website (Next.js) ✅ (2026-12-14)
 - ✅ `apps/web` scaffold (`create-next-app`, Next.js 16.5.1) + `@opennextjs/cloudflare` 1.21, `wrangler.jsonc`, `open-next.config.ts`
@@ -99,15 +99,16 @@
 - ✅ `npm run build`, lint, type-check (`next typegen && tsc`) pass
 - ✅ `npm run preview` (Workers runtime): saare pages 200, ghalat URL par 404
 - ✅ Worker size: 4583 KiB, gzip 958 KiB (free plan ki hadd 3 MiB)
-- ℹ️ Deploy se pehle `NEXT_PUBLIC_MCP_URL` (aur optional `NEXT_PUBLIC_CONTACT_EMAIL`) build ke waqt set karna hai, warna site par placeholder URL dikhega
+- ℹ️ Site ka default MCP URL `apps/web/src/lib/site.ts` mein hai. Optional: build ke waqt `NEXT_PUBLIC_MCP_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`
 - ℹ️ Rate limit ke numbers `apps/web/src/lib/site.ts` (`limits`) mein bhi likhe hain: `apps/mcp/wrangler.jsonc` badlein to yahan bhi badlein
 - ℹ️ `npm audit`: `terser` (moderate) `@opennextjs/cloudflare` → `@opennextjs/aws` ke zariye, sirf build tooling. "Fix" OpenNext ko 0.2.1 par le jata hai, is liye nahi kiya.
 
-### Phase 5: Deploy aur launch ⬜
-- ⬜ 👤 Cloudflare free account
-- ⬜ 👤 Google Cloud OAuth client: redirect URIs, consent screen "In production"
-- ⬜ KV namespace, secrets, `MCP_RESOURCE` ko production URL par set karna
-- ⬜ `apps/mcp` aur `apps/web` deploy
+### Phase 5: Deploy aur launch 🔄
+- ✅ 👤 Cloudflare free account (subdomain `umardev92.workers.dev`)
+- ✅ 👤 Google Cloud OAuth client + redirect URIs
+- ⬜ 👤 Consent screen "In production" (Publish app), closed beta ke baad
+- ✅ KV namespace, secrets, `MCP_RESOURCE` production URL par
+- ✅ `apps/mcp` aur `apps/web` deploy (2026-12-15)
 - ⬜ claude.ai aur ChatGPT mein connector laga kar end-to-end test
 - ⬜ Closed beta: 5 se 10 log, feedback
 

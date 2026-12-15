@@ -10,11 +10,11 @@
   "compatibility_date": "2025-03-10",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    // The URL MCP clients connect to. In production set it to the deployed URL,
-    // e.g. https://dawateislami-library-mcp.<subdomain>.workers.dev/mcp — tokens are bound to it.
-    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    // The URL MCP clients connect to; tokens are bound to it.
+    // Local dev overrides it in .dev.vars (http://localhost:8788/mcp).
+    "MCP_RESOURCE": "https://dawateislami-library-mcp.umardev92.workers.dev/mcp",
     // Public website (apps/web). "/" redirects here when set.
-    "WEBSITE_URL": "",
+    "WEBSITE_URL": "https://dawateislami-library-web.umardev92.workers.dev",
     // Comma-separated Google emails for a closed beta. Empty = everyone may sign in.
     "ALLOWED_EMAILS": "",
     "RATE_LIMIT_PER_MINUTE": "20",
@@ -24,7 +24,7 @@
     {
       "binding": "OAUTH_KV",
       // Create with: npx wrangler kv namespace create OAUTH_KV
-      "id": "<Add-KV-ID>"
+      "id": "be7575b3f6114a3cbf57e459c9c270a5"
     }
   ],
   "durable_objects": {
