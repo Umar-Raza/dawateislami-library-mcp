@@ -14,6 +14,9 @@ export const site = {
   lastUpdated: "14 دسمبر 2026",
 } as const;
 
+/** Keep in sync with RATE_LIMIT_PER_MINUTE / RATE_LIMIT_PER_DAY in apps/mcp/wrangler.jsonc. */
+export const limits = { perMinute: 20, perDay: 300 } as const;
+
 /** false until a real MCP URL is configured (the default still has a placeholder). */
 export const isMcpUrlConfigured = !site.mcpUrl.includes("<");
 

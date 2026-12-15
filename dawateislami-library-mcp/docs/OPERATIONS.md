@@ -23,6 +23,11 @@ Baad mein custom domain lag sakta hai, misal `mcp.<domain>`. Domain badle to Goo
 | `npm run type-check -w apps/mcp` | TypeScript check |
 | `npm run dev -w apps/mcp` | Asli server Google login ke saath, `http://localhost:8788/mcp` (`.dev.vars` mein asli Google secrets chahiye) |
 | `npm run dev:noauth -w apps/mcp` | Login ke baghair, sirf local testing ke liye, `http://localhost:8789/mcp` (DD-16) |
+| `npm run dev -w apps/web` | Website, Next.js dev server, `http://localhost:3000` |
+| `npm run type-check -w apps/web` | `next typegen` (route types) + TypeScript check |
+| `npm run lint -w apps/web` | ESLint |
+| `npm run preview -w apps/web` | OpenNext build + Workers runtime mein website (`--port` na diya ho to 8787) |
+| `npm run size-check -w apps/web` | OpenNext build + `wrangler deploy --dry-run`: Worker ka size (hadd 3 MiB gzip) |
 
 ## 2. Secrets aur config
 
@@ -56,7 +61,7 @@ Baad mein custom domain lag sakta hai, misal `mcp.<domain>`. Domain badle to Goo
 1. `npm test` aur `npm run type-check` pass hon.
 2. `npm run smoke -w apps/mcp` asli upstream par pass ho.
 3. MCP server: `cd apps/mcp && npx wrangler deploy`
-4. Website: `cd apps/web && npm run deploy`
+4. Website: `cd apps/web`, phir `NEXT_PUBLIC_MCP_URL=https://<mcp-worker>/mcp npm run deploy` (PowerShell: `$env:NEXT_PUBLIC_MCP_URL="..."; npm run deploy`). Yeh URL build mein likha jata hai, is liye badalne par dobara deploy karna hoga.
 5. Deploy ke baad:
    - MCP Inspector se production URL par login karein aur `search_books("نماز")` chalayein.
    - Website khol kar dekhein.

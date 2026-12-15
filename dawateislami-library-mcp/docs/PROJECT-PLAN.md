@@ -1,6 +1,6 @@
 # Project Plan: Dawateislami Library MCP
 
-> **Status:** 2026-12-14 · Phase 0 se 3 mukammal, Phase 4 (website) beech mein roka gaya
+> **Status:** 2026-12-14 · Phase 0 se 4 mukammal, agla Phase 5 (deploy)
 > **Related:** [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) · [OPERATIONS.md](OPERATIONS.md)
 
 ## 1. Maqsad
@@ -90,14 +90,17 @@
 - ✅ Local end-to-end: `npm run dev:noauth -w apps/mcp` par paanchon tools MCP protocol ke zariye chalaye
 - ⬜ 👤 Asli Google login ke saath MCP Inspector test (Google OAuth client chahiye)
 
-### Phase 4: Website (Next.js) 🔄 (user ki hidayat par roka gaya, 2026-12-14)
+### Phase 4: Website (Next.js) ✅ (2026-12-14)
 - ✅ `apps/web` scaffold (`create-next-app`, Next.js 16.5.1) + `@opennextjs/cloudflare` 1.21, `wrangler.jsonc`, `open-next.config.ts`
 - ✅ `cacheComponents` band (Workers runtime par Node.js runtime ki shart, DD-09)
 - ✅ Urdu RTL layout, Noto Nastaliq Urdu + Inter font, Tailwind theme (light/dark), header/footer + disclaimer
 - ✅ `/` (home) page, `src/lib/site.ts` (MCP URL), mushtarka components (`ui.tsx`, `copy-button.tsx`)
-- ⬜ Pages: `/guide/claude`, `/guide/chatgpt`, `/tools`, `/privacy`, `/terms` (nav mein links hain, pages abhi nahi bane)
-- ⬜ `npm run build`, lint, type-check, `npm run preview`
-- ⬜ Worker size check (free plan mein 3 MiB compressed tak)
+- ✅ Pages: `/guide/claude`, `/guide/chatgpt`, `/tools`, `/privacy`, `/terms`, Urdu 404 page (sab static)
+- ✅ `npm run build`, lint, type-check (`next typegen && tsc`) pass
+- ✅ `npm run preview` (Workers runtime): saare pages 200, ghalat URL par 404
+- ✅ Worker size: 4583 KiB, gzip 958 KiB (free plan ki hadd 3 MiB)
+- ℹ️ Deploy se pehle `NEXT_PUBLIC_MCP_URL` (aur optional `NEXT_PUBLIC_CONTACT_EMAIL`) build ke waqt set karna hai, warna site par placeholder URL dikhega
+- ℹ️ Rate limit ke numbers `apps/web/src/lib/site.ts` (`limits`) mein bhi likhe hain: `apps/mcp/wrangler.jsonc` badlein to yahan bhi badlein
 - ℹ️ `npm audit`: `terser` (moderate) `@opennextjs/cloudflare` → `@opennextjs/aws` ke zariye, sirf build tooling. "Fix" OpenNext ko 0.2.1 par le jata hai, is liye nahi kiya.
 
 ### Phase 5: Deploy aur launch ⬜
